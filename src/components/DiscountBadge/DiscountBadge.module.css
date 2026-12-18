@@ -1,0 +1,19 @@
+/* sale: зелёная плашка, padding 4px 8px, SemiBold 20, letter-spacing 0.6px */
+.badge {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  background: var(--color-green);
+  color: var(--color-white);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.6px;
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  .badge {
+    font-size: 14px;
+  }
+}

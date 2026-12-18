@@ -1,0 +1,116 @@
+/* 06_footer: заголовок Contact, карточки (правая колонка 548), карта 350; снизу 80 */
+.footer {
+  padding-bottom: 80px;
+}
+
+.title {
+  font-size: 64px;
+  font-weight: 700;
+  line-height: 1.1;
+  margin-bottom: 40px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 548px;
+  gap: 32px;
+  margin-bottom: 32px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 32px;
+  border-radius: var(--radius);
+  background: var(--color-light);
+}
+
+.label {
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--color-grey);
+}
+
+.value {
+  font-size: 40px;
+  font-weight: 600;
+  font-style: normal;
+  line-height: 1.1;
+}
+
+.socials {
+  display: flex;
+  gap: 16px;
+}
+
+.socials img {
+  width: 44px;
+  height: 44px;
+}
+
+.socials a {
+  transition: opacity var(--transition);
+}
+
+.socials a:hover {
+  opacity: 0.7;
+}
+
+.map {
+  display: block;
+  width: 100%;
+  height: 350px;
+  border: 0;
+  border-radius: var(--radius);
+}
+
+@media (max-width: 1200px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.7fr);
+  }
+}
+
+@media (max-width: 1000px) {
+  .title {
+    font-size: 48px;
+  }
+
+  .value {
+    font-size: 28px;
+  }
+}
+
+@media (max-width: 700px) {
+  .footer {
+    padding-bottom: 48px;
+  }
+
+  .title {
+    font-size: 32px;
+    margin-bottom: 24px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .card {
+    padding: 20px;
+    gap: 8px;
+  }
+
+  .label {
+    font-size: 16px;
+  }
+
+  .value {
+    font-size: 22px;
+  }
+
+  .map {
+    height: 260px;
+  }
+}

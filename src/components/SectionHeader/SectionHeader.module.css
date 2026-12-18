@@ -1,0 +1,71 @@
+.header {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  margin-bottom: 40px;
+}
+
+.title {
+  font-size: 64px;
+  font-weight: 700;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+/* линия и кнопка опущены на 10px (padding-top в макете) */
+.side {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  padding-top: 10px;
+}
+
+.line {
+  flex: 1;
+  height: 1px;
+  background: var(--color-divider);
+}
+
+/* btn nav: normal — серый текст, hover — светло-серый фон, active — чёрный текст */
+.link {
+  flex-shrink: 0;
+  padding: 7px 15px; /* 8/16 минус рамка — высота 36 */
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-sm);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.26;
+  color: var(--color-grey);
+  white-space: nowrap;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+.link:hover {
+  background: var(--color-light);
+}
+
+.link:active {
+  color: var(--color-black);
+}
+
+@media (max-width: 1000px) {
+  .title {
+    font-size: 48px;
+  }
+}
+
+@media (max-width: 600px) {
+  .header {
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .title {
+    font-size: 32px;
+  }
+
+  .side {
+    padding-top: 4px;
+  }
+}

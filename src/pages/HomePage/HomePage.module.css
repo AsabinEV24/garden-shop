@@ -1,0 +1,8 @@
+/* между блоками главной по макету 80px; от блока Sale до подвала — тоже 80 */
+.section {
+  padding-top: var(--section-gap);
+}
+
+.sale {
+  padding: var(--section-gap) 0;
+}

@@ -1,0 +1,45 @@
+/* 02_head: фото 1440×600, текст с отступом 80px сверху */
+.hero {
+  background: var(--color-black) url('../../assets/images/hero.jpg') center / cover no-repeat;
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 40px;
+  min-height: 600px;
+  padding-top: 80px;
+  padding-bottom: 80px;
+}
+
+/* H1: Montserrat Bold 96 / 1.1, белый */
+.title {
+  font-size: 96px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--color-white);
+}
+
+@media (max-width: 1000px) {
+  .inner {
+    min-height: 480px;
+  }
+
+  .title {
+    font-size: 64px;
+  }
+}
+
+@media (max-width: 600px) {
+  .inner {
+    min-height: 360px;
+    padding-top: 48px;
+    padding-bottom: 48px;
+    gap: 24px;
+  }
+
+  .title {
+    font-size: 36px;
+  }
+}

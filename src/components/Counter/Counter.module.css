@@ -1,0 +1,73 @@
+/* quantity: кнопки 58×58 с рамкой и скруглением, поле 96×58 с рамкой сверху и снизу,
+   кнопки заходят на поле на 6px — итоговая ширина 200 */
+.counter {
+  display: inline-flex;
+  flex-shrink: 0;
+  width: 200px;
+  height: 58px;
+}
+
+.button {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-sm);
+  background: var(--color-white);
+  transition: background-color var(--transition);
+}
+
+.button img {
+  width: 24px;
+  height: 24px;
+}
+
+.button:hover:not(:disabled) {
+  background: var(--color-light);
+}
+
+.button:disabled {
+  cursor: default;
+}
+
+.button:disabled img {
+  opacity: 0.4;
+}
+
+.value {
+  flex: 1;
+  margin: 0 -6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-top: 1px solid var(--color-divider);
+  border-bottom: 1px solid var(--color-divider);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+@media (max-width: 600px) {
+  .counter {
+    width: 150px;
+    height: 44px;
+  }
+
+  .button {
+    width: 44px;
+    height: 44px;
+  }
+
+  .button img {
+    width: 20px;
+    height: 20px;
+  }
+
+  .value {
+    font-size: 16px;
+  }
+}

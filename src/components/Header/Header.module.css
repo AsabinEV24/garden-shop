@@ -1,0 +1,161 @@
+/* 01_header: высота 128 (с нижней границей #ddd) */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--color-white);
+  border-bottom: 1px solid var(--color-divider);
+}
+
+.inner {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  height: 127px; /* + 1px нижней границы = 128 */
+}
+
+/* logo 70×70, top 30 */
+.logo {
+  margin-top: 30px;
+}
+
+.logo img {
+  width: 70px;
+  height: 73px;
+}
+
+/* меню по центру, top 54, gap 32, Medium 20 */
+.nav {
+  position: absolute;
+  top: 54px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.navList {
+  display: flex;
+  gap: 32px;
+}
+
+.navLink {
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.3;
+  white-space: nowrap;
+  transition: color var(--transition);
+}
+
+/* menu=hover — зелёный текст */
+.navLink:hover {
+  color: var(--color-green);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 41px;
+}
+
+/* icon basket 48×48, top 41, right 40 */
+.cart {
+  position: relative;
+  display: block;
+  width: 48px;
+  height: 48px;
+}
+
+.cart img {
+  width: 48px;
+  height: 48px;
+}
+
+/* basket=full: зелёный круг 26×26 слева сверху (left 0, top 7), SemiBold 12 */
+.badge {
+  position: absolute;
+  top: 7px;
+  left: 0;
+  min-width: 26px;
+  height: 26px;
+  padding: 0 4px;
+  border-radius: 13px;
+  background: var(--color-green);
+  color: var(--color-white);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.burger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  width: 36px;
+  height: 36px;
+}
+
+.burger span {
+  display: block;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--color-black);
+  transition: transform var(--transition), opacity var(--transition);
+}
+
+.burgerOpen span:nth-child(1) {
+  transform: translateY(9px) rotate(45deg);
+}
+
+.burgerOpen span:nth-child(2) {
+  opacity: 0;
+}
+
+.burgerOpen span:nth-child(3) {
+  transform: translateY(-9px) rotate(-45deg);
+}
+
+@media (max-width: 1000px) {
+  .inner {
+    height: 88px;
+    align-items: center;
+  }
+
+  .logo,
+  .actions {
+    margin-top: 0;
+  }
+
+  .logo img {
+    width: 48px;
+    height: 50px;
+  }
+
+  .burger {
+    display: flex;
+  }
+
+  .nav {
+    top: 100%;
+    left: 0;
+    right: 0;
+    transform: none;
+    background: var(--color-white);
+    border-bottom: 1px solid var(--color-divider);
+    padding: 24px var(--gutter);
+    display: none;
+  }
+
+  .navOpen {
+    display: block;
+  }
+
+  .navList {
+    flex-direction: column;
+    gap: 20px;
+  }
+}

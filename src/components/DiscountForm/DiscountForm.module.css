@@ -1,0 +1,90 @@
+/* 04_discount form: градиент, радиус 12, padding 32 32 0; картинка 748×360 прижата к низу */
+.section {
+  padding-top: var(--section-gap);
+}
+
+.banner {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 32px 32px 0;
+  border-radius: var(--radius);
+  background: linear-gradient(247.24deg, #0b710b 32.635%, var(--color-green) 98.958%);
+  color: var(--color-white);
+  overflow: hidden;
+}
+
+.title {
+  font-size: 64px;
+  font-weight: 700;
+  line-height: 1.1;
+  text-align: center;
+}
+
+.content {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.image {
+  flex: 1 1 748px;
+  min-width: 0;
+  height: 360px;
+  object-fit: cover;
+  object-position: center bottom;
+}
+
+.form {
+  flex: 0 0 516px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.submit {
+  width: 100%;
+  margin-top: 16px;
+}
+
+.error {
+  font-size: 16px;
+  color: #ffd54f;
+}
+
+@media (max-width: 1200px) {
+  .form {
+    flex-basis: 420px;
+  }
+}
+
+@media (max-width: 1000px) {
+  .title {
+    font-size: 44px;
+  }
+
+  .content {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .form {
+    flex-basis: auto;
+  }
+
+  .image {
+    flex-basis: auto;
+    height: auto;
+    aspect-ratio: 748 / 360;
+  }
+}
+
+@media (max-width: 600px) {
+  .banner {
+    padding: 24px 16px 0;
+  }
+
+  .title {
+    font-size: 28px;
+  }
+}

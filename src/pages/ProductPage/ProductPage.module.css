@@ -1,0 +1,115 @@
+/* 03_item: фото 780×572 (contain) + колонка 548, gap 32 */
+.product {
+  display: grid;
+  grid-template-columns: minmax(0, 780px) minmax(0, 548px);
+  justify-content: space-between;
+  gap: 32px;
+  align-items: start;
+}
+
+.imageWrapper {
+  height: 572px;
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+/* Bold 40 / 1.1, letter-spacing 1.2px */
+.title {
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 1.2px;
+}
+
+/* цена и плашка скидки сверху, gap 16 */
+.priceRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+/* счётчик 200 слева, кнопка 316 справа, gap 32 */
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.addButton {
+  flex: 0 1 316px;
+}
+
+.description {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.descriptionTitle {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+/* Regular 16 / 1.3, абзацы через 16 */
+.descriptionText {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.3;
+  white-space: pre-line;
+}
+
+.readMore {
+  align-self: flex-start;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.26;
+  text-decoration: underline;
+  transition: color var(--transition);
+}
+
+.readMore:hover {
+  color: var(--color-green);
+}
+
+@media (max-width: 1000px) {
+  .product {
+    grid-template-columns: 1fr;
+  }
+
+  .imageWrapper {
+    height: auto;
+    aspect-ratio: 780 / 572;
+  }
+}
+
+@media (max-width: 600px) {
+  .info {
+    gap: 24px;
+  }
+
+  .title {
+    font-size: 26px;
+  }
+
+  .actions {
+    gap: 16px;
+  }
+
+  .addButton {
+    flex: 1;
+  }
+}

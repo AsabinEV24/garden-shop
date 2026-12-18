@@ -1,0 +1,80 @@
+/* dark: rgba(40,40,40,.4); pop up: 548, зелёный, padding 32, радиус 12 */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: var(--color-overlay);
+  animation: fade 0.2s ease;
+}
+
+.modal {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  width: 100%;
+  max-width: 548px;
+  padding: 32px;
+  border-radius: var(--radius);
+  background: var(--color-green);
+  color: var(--color-white);
+}
+
+.content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* SemiBold 40 / 1.1 */
+.title {
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+/* SemiBold 20 / 1.1, абзацы через 16 */
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.close {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  transition: opacity var(--transition);
+}
+
+.close:hover {
+  opacity: 0.7;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .modal {
+    padding: 24px 20px;
+  }
+
+  .title {
+    font-size: 28px;
+  }
+
+  .text {
+    font-size: 16px;
+  }
+}
